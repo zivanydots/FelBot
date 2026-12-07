@@ -1,3 +1,15 @@
+# FelBot is no longer maintained
+
+FelBot has been discontinued and replaced by **Buff Rag**, which supports all WoW Forever classes. Please use Buff Rag for continued development and updates.
+
+**[Download Buff Rag on CurseForge](https://www.curseforge.com/wow/addons/buffrag)** | **[Buff Rag on GitHub](https://github.com/zivanydots/BuffRag)**
+
+After installing Buff Rag, disable FelBot in WoW's AddOns list and reload. Buff Rag pauses while FelBot is running, so the two addons should not be enabled together.
+
+![Buff Rag v0.2.59 showing Warlock buffs, queue order and frame targets](Artwork/BuffRag-v0.2.59.png)
+
+---
+
 ![FelBot green graffiti logo](Artwork/FelBot-wordmark.png)
 
 # FelBot - Warlock Buffs

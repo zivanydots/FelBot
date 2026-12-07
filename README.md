@@ -14,7 +14,7 @@ After installing Buff Rag, disable FelBot in WoW's AddOns list and reload. Buff 
 
 # FelBot - Warlock Buffs
 
-**By Zivany Dots · Guide for version 0.5.15 · WoW Forever**
+**By Zivany Dots · Guide for final version 0.5.16 · WoW Forever**
 
 FelBot puts missing-buff reminders and clickable spell and item icons alongside your Blizzard unit frames. Keep your Warlock buffs active, manage your stones, choose Soulstone targets, and build a quick-use list of potions and other bag items.
 
@@ -35,9 +35,13 @@ It supports the player frame, standard party frames, raid-style party frames and
 
 See the [full changelog](CHANGELOG.md) for details.
 
+## Final update in 0.5.16
+
+FelBot now displays a dismissible discontinuation notice once per UI load, including on non-Warlock characters. It includes the Buff Rag CurseForge URL for copying and instructions to disable FelBot after installing its replacement. Existing buff functionality and settings are retained while you switch.
+
 ## Installation
 
-Download **FelBot-0.5.15.zip** from the [0.5.15 release](https://github.com/zivanydots/FelBot/releases/tag/v0.5.15). Close WoW, then extract the **FelBot** folder into your Forever client's **Interface/AddOns** directory, replacing the existing addon folder. Restart WoW after updating so the new addon-list icon loads. Your saved settings remain in the game's WTF folder.
+Download **FelBot-0.5.16.zip** from the [final 0.5.16 release](https://github.com/zivanydots/FelBot/releases/tag/v0.5.16). Close WoW, then extract the **FelBot** folder into your Forever client's **Interface/AddOns** directory, replacing the existing addon folder. Restart WoW after updating so the new addon-list icon loads. Your saved settings remain in the game's WTF folder.
 
 ## Getting started
 

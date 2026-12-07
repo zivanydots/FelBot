@@ -1,4 +1,37 @@
 local _, F = ...
+function F:ShowDiscontinuedNotice()
+    if self.discontinuedNoticeShown then return end
+    local notice=self.discontinuedNotice
+    if not notice then
+        notice=CreateFrame("Frame","FelBotDiscontinuedNotice",UIParent,"BasicFrameTemplateWithInset")
+        notice:SetSize(560,320); notice:SetPoint("CENTER")
+        notice:SetFrameStrata("DIALOG"); notice:SetClampedToScreen(true); notice:EnableMouse(true)
+        notice.TitleText:SetText("FelBot has been discontinued")
+        local message=notice:CreateFontString(nil,"OVERLAY","GameFontHighlight")
+        message:SetPoint("TOPLEFT",20,-45); message:SetWidth(520); message:SetJustifyH("LEFT")
+        message:SetText("FelBot has been discontinued and replaced by Buff Rag.\n\nPlease install Buff Rag from CurseForge to continue receiving updates.\n\nAfter installing Buff Rag, disable FelBot in the AddOns list and reload.")
+        local label=notice:CreateFontString(nil,"OVERLAY","GameFontHighlightSmall")
+        label:SetPoint("TOPLEFT",20,-190); label:SetText("Buff Rag on CurseForge (click to select and copy):")
+        local url="https://www.curseforge.com/wow/addons/buffrag"
+        local link=CreateFrame("EditBox",nil,notice,"InputBoxTemplate")
+        link:SetPoint("TOPLEFT",24,-215); link:SetSize(508,26); link:SetAutoFocus(false); link:SetText(url)
+        link:SetScript("OnEditFocusGained",function(box) box:HighlightText() end)
+        link:SetScript("OnMouseUp",function(box) box:HighlightText() end)
+        link:SetScript("OnTextChanged",function(box)
+            if box:GetText()~=url then box:SetText(url) end
+        end)
+        link:SetScript("OnEscapePressed",function(box) box:ClearFocus(); notice:Hide() end)
+        local close=CreateFrame("Button",nil,notice,"UIPanelButtonTemplate")
+        close:SetPoint("BOTTOMRIGHT",-20,18); close:SetSize(110,26); close:SetText("Close")
+        close:SetScript("OnClick",function() notice:Hide() end)
+        notice:SetScript("OnHide",function() link:ClearFocus() end)
+        notice.message,notice.link,notice.dismiss=message,link,close
+        tinsert(UISpecialFrames,"FelBotDiscontinuedNotice")
+        self.discontinuedNotice=notice
+    end
+    self.discontinuedNoticeShown=true
+    notice:Show()
+end
 function F:AddOptionsHeading(parent,title,x,y,width)
     local label=parent:CreateFontString(nil,"OVERLAY","GameFontNormal")
     label:SetPoint("TOPLEFT",x,y); label:SetText(title); label:SetTextColor(.65,1,.3)

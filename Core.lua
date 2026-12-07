@@ -1,6 +1,6 @@
 local _, F = ...
 FelBot = F
-F.version = "0.5.15"
+F.version = "0.5.16"
 F.maxIndicators = 15
 F.defaults = {
     enabled = true, size = 16, spacing = 3, offset = 31, selfOffset = 15,
@@ -749,6 +749,7 @@ events:SetScript("OnEvent", function(_, event, name, success)
     if event=="GET_ITEM_INFO_RECEIVED" and F.itemRequests then F.itemRequests[name]=success and "loaded" or "failed" end
     if event == "ADDON_LOADED" then
         if name ~= "FelBot" then return end
+        C_Timer.After(0,function() F:ShowDiscontinuedNotice() end)
         local _, class = UnitClass("player")
         if class ~= "WARLOCK" then return end
         FelBotDB = F:UpgradeSettings(FelBotDB or {})

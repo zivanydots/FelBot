@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.16 - 2026-12-08
+
+- Final discontinuation notice: FelBot has been replaced by Buff Rag. A dismissible text window appears once per UI load with a copyable CurseForge URL and instructions to disable FelBot after installing Buff Rag.
+- The notice also appears on non-Warlock characters and does not change existing buff settings or functionality.
+- Updated the addon-list description and documentation to identify Buff Rag as the maintained replacement.
+
 ## 0.5.15 - 2026-11-16
 
 Changes since the previous public release, 0.5.10:
